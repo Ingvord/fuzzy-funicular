@@ -1,0 +1,31 @@
+//@version=6
+indicator("BTC short plan 01.12.2026", overlay = true, max_lines_count = 50, max_boxes_count = 20, max_labels_count = 30)
+
+TZ = "Europe/Berlin"
+tStart = timestamp(TZ, 2026, 12, 1, 12, 0)
+
+zone(float lo, float hi, color col, string txt) =>
+    t2 = time + 20 * timeframe.in_seconds() * 1000
+    box.new(tStart, hi, t2, lo, border_color = color.new(col, 40), bgcolor = color.new(col, 78), xloc = xloc.bar_time, extend = extend.right)
+    label.new(t2, (lo + hi) / 2, txt, xloc = xloc.bar_time, style = label.style_label_left, color = color.new(col, 10), textcolor = color.white, size = size.small)
+
+level(float y, color col, string sty, int w, string txt) =>
+    t2 = time + 20 * timeframe.in_seconds() * 1000
+    line.new(tStart, y, t2, y, xloc = xloc.bar_time, color = col, style = sty, width = w, extend = extend.right)
+    label.new(t2, y, txt, xloc = xloc.bar_time, style = label.style_label_left, color = color.new(col, 10), textcolor = color.white, size = size.small)
+
+swing(int t, float y, bool isHigh, string txt) =>
+    label.new(t, y, txt, xloc = xloc.bar_time, style = isHigh ? label.style_label_down : label.style_label_up, color = color.new(color.gray, 20), textcolor = color.white, size = size.small)
+
+if barstate.islast
+    level(61560, color.red, line.style_solid, 2, "STOP 61,560")
+    level(61490.9, color.gray, line.style_dashed, 1, "Invalid: 15m close > 61,491")
+    zone(61250, 61350, color.blue, "SHORT entry 61,250-61,350 (needs 15m bearish engulfing)")
+    level(60957, color.gray, line.style_dotted, 1, "15m 0.236  60,957")
+    zone(60600, 60631, color.orange, "TP1 60,600-60,631")
+    zone(60093, 60127, color.green, "PRIMARY 60,093-60,127")
+    zone(59661, 59761, color.teal, "Stretch 59,660-59,760")
+    swing(timestamp(TZ, 2026, 11, 30, 21, 15), 57831.2, false, "Swing low 57,831")
+    swing(timestamp(TZ, 2026, 12, 1, 2, 30), 59228.8, false, "15m swing low 59,229")
+    swing(timestamp(TZ, 2026, 12, 1, 12, 0), 61490.9, true, "Swing high 61,491")
+    line.new(timestamp(TZ, 2026, 12, 1, 10, 30), 61282.4, tStart, 61490.9, xloc = xloc.bar_time, color = color.purple, width = 2)
