@@ -1,0 +1,2 @@
+trade,side,qty,entry,tp,sl,exit,entry_time,exit_time,duration,gross_pnl_usd,fees_usd,pnl_usd,timezone,notes
+1,long,0.15,58941.4,59669.4,59164.0,59189.5,2026-12-03 00:47:43,2026-12-03 01:36:52,00:49:09,37.22,12.27,24.94,Europe/Berlin,"Post-only limit entry (maker 0.036%), order placed 00:44:44. Closed manually with a market order (taker 0.1%). SL had been moved into profit (59164.0), not hit. fees_usd includes funding 0.21."
