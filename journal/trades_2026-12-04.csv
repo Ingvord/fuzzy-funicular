@@ -1,0 +1,7 @@
+trade,side,qty,entry,tp,sl,exit,entry_time,exit_time,duration,gross_pnl_usd,fees_usd,pnl_usd,timezone,notes
+1,short,0.1,51410.7,,,50942.8,2026-12-04 09:34:39,2026-12-04 09:55:35,00:20:56,46.79,6.95,39.84,Europe/Berlin,"From Bybit closed P&L (2026-12-04). Entry maker 0.036%, exit taker 0.100%. TP/SL not recorded."
+2,short,0.1,51074.4,,,50843.02,2026-12-04 10:02:44,2026-12-04 11:20:56,01:18:12,23.14,5.30,17.83,Europe/Berlin,"From Bybit closed P&L (2026-12-04). Entry maker 0.036%, exit mixed maker/taker 0.068%. TP/SL not recorded."
+3,short,0.1,51294.0,,,51177.1,2026-12-04 11:24:11,2026-12-04 12:26:02,01:01:51,11.69,3.69,8.00,Europe/Berlin,"From Bybit closed P&L (2026-12-04). Entry maker 0.036%, exit maker 0.036%. TP/SL not recorded."
+4,short,0.3,52062.9,,,52354.5,2026-12-04 13:28:08,2026-12-04 13:29:15,00:01:07,-87.48,21.33,-108.81,Europe/Berlin,"From Bybit closed P&L (2026-12-04). Entry maker 0.036%, exit taker 0.100%. TP/SL not recorded."
+5,short,0.3,52179.2,,,52219.17,2026-12-04 13:40:55,2026-12-04 14:30:01,00:49:06,-11.99,19.64,-31.63,Europe/Berlin,"From Bybit closed P&L (2026-12-04). Entry maker 0.036%, exit mixed maker/taker 0.089%. TP/SL not recorded."
+6,short,0.1,52242.5,,52221.6,51484.5,2026-12-04 14:36:26,2026-12-04 15:45:16,01:08:50,75.80,3.73,72.07,Europe/Berlin,"From Bybit closed P&L (2026-12-04). Entry maker 0.036%, exit maker 0.036%. SL from an untriggered reduce-only conditional buy (0.1, placed 14:37:11) still open after the close; assumed to belong to this trade."
