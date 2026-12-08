@@ -29,9 +29,11 @@ Text alone is hard for me to read. This rule overrides the "Prose by default" st
 - Style: intraday only. I rarely hold through the day's close.
 - Timezone: **Europe/Berlin**. Give all times in Berlin time. TradingView data comes in UTC unix seconds, so convert it.
 - Timeframes:
-  - **1h = lead frame.** Sets bias, structure, and Fibo swings.
-  - **15m = entry frame.** This is where the setup must appear.
-  - **5m / 3m = refinement.** Use for exact entry and a tight stop when I ask to drill down.
+  - **1h = lead frame.** Sets bias, structure, and Fibo swings (4h for the big picture).
+  - **15m = when and where to look.** RSI(14) is the alert (I get it in Telegram); levels, waves and imbalances give the place.
+  - **3m = entry frame.** Trigger candle, limit order, stop. Only after 15m has given the alert.
+  - RSI alert thresholds follow the trend (price against the 1h EMA 200): downtrend long below 30, short above 60; uptrend long below 40, short above 70.
+- Always give both a long and a short hypothesis with probabilities.
 - I write in English or Russian. Reply in the language of my latest message.
 
 ## My strategy
@@ -63,16 +65,6 @@ Three steps, in this order. Run it for the 1h impulse and refine on 15m/3m.
 3. **Reaction.** Do not enter at the current price. Price first takes the liquidity, then I enter only on a reaction from the POC (closed engulfing, RSI extreme or leaving it, volume above 1.5x). The stop goes just beyond the sweep wick, the target is the previous high. Give a verdict on whether price is still above the liquidity ("not now, wait for the sweep") or has already swept it.
 
 Compute the profile in code from the saved candles (spread each bar's volume across its high to low range in 10-20 USD bins) and keep it reusable in `ta/`. The numbers can differ slightly from TradingView's own profile, so say it is a computed estimate.
-
-## Morning analysis routine (when I say "morning analysis")
-1. Fetch fresh candles with the project venv (`.venv/bin/python fetch.py`; plain `python3` has no pandas). Check the economic calendar once (US events, Berlin times).
-2. Report: price and bias, 1h and 15m RSI/ADX, MA cluster, PDH/PDL, Asia and London high/low.
-3. Liquidity analysis (strategy 4): low 1, low 2, liquidity line, base POC, impulse POC, VAH/VAL.
-4. Fibo swings and confluence, then the long and short scenarios with an R:R table.
-5. Draw everything on the chart (MAIN RULE), including the **fixed range volume profile** over the impulse, plus the liquidity line, POC line, entry zone, stop, targets, and one path arrow.
-6. Verdict first: trade now, wait for the sweep, or skip.
-
-
 
 Every analysis should end with Fibo-based targets. Compute them in code from OHLCV data; never eyeball them from a screenshot.
 
