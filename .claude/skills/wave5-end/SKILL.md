@@ -51,11 +51,12 @@ Volume of impulse against pullbacks, fixed range volume profiles (whole impulse,
 
 ## 8. Draw
 1. Delete only your own objects: `drawn_ids` in the state file and in `charts/drawn_ids.json`.
-2. Main count, yellow: `createMultipointShape(points, {shape:'elliott_impulse_wave', overrides:{color:'#ffeb3b'}})` with the six points of `main` as `{time, price}`. Wave 3 reading has four points: draw trend lines with `[CC]` number labels instead.
-3. Subwaves, blue: same with `sub` and `#2962ff`. Skip if `sub` is null.
-4. If the user's own count matches a layer, do not draw over it. If yours differs, draw it and add a `[CC]` note naming the difference.
-5. Lines with `[CC]` labels: trigger, cancel, option targets and stops. A short `[CC]` journal note with the last change.
-6. Save the new ids into `drawn_ids` of the state file and `charts/drawn_ids.json`. Take a screenshot and fix overlaps.
+2. Mark the hypothesis the way the user does. Main count: `createMultipointShape(points, {shape:'elliott_impulse_wave', overrides:{color:'#7e57c2', degree:5}})` with the six points of `main` as `{time, price}`. Wave 3 reading has four points: add the projected 4 and 5 (wave 4 at 0.382 of wave 3, wave 5 = wave 1 from wave 4) so the full path shows. Never use the user's teal or yellow.
+3. Subwaves: same with `sub`, `color:'#ab47bc'`, `degree:6`. Skip if `sub` is null.
+4. A `[CC] Гипотеза CC:` note next to the last real point: the count, which points are projected, and the invalidation.
+5. If the user's own count matches a layer, do not draw over it. If yours differs, draw it and add a `[CC]` note naming the difference.
+6. Lines with `[CC]` labels: trigger, cancel, option targets and stops. A short `[CC]` journal note with the last change.
+7. Save the new ids into `drawn_ids` of the state file and `charts/drawn_ids.json`. Take a screenshot and fix overlaps.
 
 During Replay prefer a separate layout so the live chart stays clean.
 

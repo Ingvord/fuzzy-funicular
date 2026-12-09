@@ -36,6 +36,7 @@ Apply the ones that fit the place in the count:
 - **Range + POC** (`/amd`): range, sweep below, close above POC, buy the POC retest, stop under the sweep, target the high above.
 - **Staircase break** (`/staircase`): steps of higher lows, body close below the last one, sell the FVG retest, stop above the last top, target the day low.
 - **Order block** (`/order-block`): last opposite candle before a rally that broke the last high; limit at the block, stop under it, target the rally high.
+- **Wave 3 start** (`/wave3-entry`): wave 1, wave 2 as a flat, a closed 3m exit beyond its upper edge, entry on the retest, stop beyond the wave 2 extreme.
 - **Wave 5 end** (`/wave5-end`) and Fibo targets (CLAUDE.md).
 
 **BTC trades 24/7** (user, 2026-12-09): the videos come from markets with a session open and close. Where they say "day low", "yesterday's low" or "morning low", use the nearest swing extremes that hold liquidity (the lows or highs of the current and previous wave legs); PDH/PDL are only one of those extremes. Tell trend from flat by the waves and their momentum (impulse legs vs overlapping three-wave legs, leg length and speed, RSI/ADX), not by the clock.

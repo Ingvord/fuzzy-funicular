@@ -1,26 +1,24 @@
 # Running hypothesis (BTCUSDT.P, Berlin time)
 
-Updated: 2026-12-09 00:30 (15m, last closed 15m bar 00:15).
+Updated: 2026-12-09 08:57 (15m, last closed 15m bar 08:30).
 
 ## Big picture
-- Impulse i-v up (user, teal): 40 769 (05.12 14:00) -> 48 750 (07.12 10:15). End of i 44 987.
-- Correction a-b-c (user, blue): a 48 750 -> 46 042 (07.12 15:30), b 48 154-48 289, c in progress, user target ~44 909.
-- Kills it: above 48 750. 1h: RSI 52, ADX 14 (no trend), below EMA 200 (50 468).
+- Impulse i-v up (user, teal): 40 769 (05.12 14:00) -> 48 750 (07.12 10:15).
+- Correction (user, blue): a 48 750 -> 46 042 (07.12 15:30), b 48 289 (08.12 13:15). Zigzag c to 44 909 is now doubtful: 08:06 spike 47 684 -> 48 587 (3m vol 12x, no news) broke c's start 48 154 and the b high 48 289.
+- Readings: (1) correction ended at 46 042/46 166 (double bottom), new wave up; confirmed only above 48 750. (2) flat range 46 042-48 750 until FOMC. Down count needs a new structure.
+- 1h: RSI 62, ADX 11 (no trend), below EMA 200 (50 191).
 
-## Where we are (inside c, user yellow, now matches candles)
-- Wave 1: 48 154 (08.12 13:15) -> 46 166 (17:03). Wave 2: 47 900 (20:30), 87% retrace.
-- Since 47 900: lower highs 47 854 / 47 811, low 47 281 (23:00) just above the neck 47 260. Possibly inner wave 1 of 3, now inner wave 2 (bounce to 47 484). Not confirmed: no body close below 47 260.
-- Kills the count: above 48 154.
+## Where we are
+- Night: 03:30 15m closed below 47 260 (old trigger), low 46 815 (04:15), retest 47 571 (05:00); the 47 950 stop of that plan was hit at 08:06. No position was taken.
+- Now 48 300, 15m RSI 71 (short alert in downtrend mode > 60). 15m FVG 47 720-47 953 (retested 08:15 at 47 953). POC of base and impulse 47 550 (computed).
 
 ## What we wait for
-- Short (main, ~45%): 15m body close below 47 260 = wave 3 started; sell the retest of the 21:30-21:45 FVG 47 510-47 600, stop 47 950. Targets 46 470-46 729 (FVG 18:15, 2.4R), 46 166 (3.0R), then user's 45 540.
-- No open position. The 19:12 idea (short limit 47 667, SL 48 200, TP 46 470) was not taken; its limit would have filled at 20:09.
-- Long (~30%): only a 15m close above 47 900; targets 48 154 / 48 289, under 2R. Real long zone: c end 44 900-45 000 with a 15m RSI < 30 alert.
-- Flat (~25%): 47 280-47 900 until FOMC 09.12 20:00.
+- Short (~25% down): sweep of 48 750 + closed 15m bearish engulfing; entry ~48 650, stop 48 950, targets 47 840 (2.1R net), 47 550 (2.9R).
+- Long (~30% up): pullback to POC 47 550 with sweep of 47 417 and a bullish reaction; stop 47 300, targets 48 280 (2.2R), 48 587 (3.2R). Or 15m close above 48 750 = reading (1).
+- Flat (~45%): 47 550-48 750 until FOMC 09.12 20:00.
 
-## Since 23:15
-- 23:30 retested the sell FVG 47 510-47 600 (high 47 646, the gap is now filled), then back to 47 306 (00:15). Neck 47 260 not closed below; 15m RSI 51, ADX 26 with +DI 21 > -DI 17.
-- The replay lesson (sell the retest of the swept zone, tight stop over the sweep, target the day low) maps here to: short ~47 550-47 600, stop 47 950, target 46 166-46 470. That variant is in play, not missed: stop and target both untouched.
+## Invalidation
+- Bear correction: 15m close above 48 750. Long idea: below 47 300.
 
-## Last verdict
-Picture unchanged: the plan's trigger (15m body close below 47 260) has not happened; nothing was missed under it. Scenarios (judgement): flat 47 280-47 900 ~40%, down ~40%, up ~20%. FOMC 09.12 20:00.
+## Drawing lags
+- User yellow inner count (pane 0/1) still projects wave 3 to 45 539 at 08:30; candles went to 48 587 instead, above its wave-1 start 48 198.
