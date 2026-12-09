@@ -1,7 +1,9 @@
 """Smart-money setups from the user's videos (2026-12-08). Each detector is written for one side;
 the other side runs on mirrored prices. Detectors only read bars up to the decision bar.
 
-  staircase  long (the videos' short, mirrored): falling staircase of STEPS lower pivot highs,
+  staircase  long (the videos' short, mirrored): falling staircase of STEPS step highs (swing
+             highs of alternating 3-bar pivots), each below the previous one and below the low of the
+             step before it (no overlap, user 2026-12-09: overlap = diagonal or range, not a staircase),
              body close above the last one, limit at the near edge of the breaking leg's FVG, stop
              beyond the extreme, target today's high (else yesterday's high).
   orderblock long: close above the last pivot high after an impulsive rally; the order block is the
@@ -66,12 +68,37 @@ def gap_above(b, lo, hi):
 
 # ---------------------------------------------------------------- detectors (decision bar = d), all long-side
 def staircase(b, steps=4):
-    """Long after a falling staircase (STEPS lower pivot highs) breaks up; the real-chart short of the
-    videos is this run on mirrored prices."""
+    """Long after a falling staircase breaks up; the real-chart short of the videos is this run on
+    mirrored prices. Steps are the swing highs of the alternating pivot sequence. Each step is lower
+    than the one before and lower than the swing low between the two steps before it, so no step
+    overlaps the previous one (user, 2026-12-09)."""
     known = {}
     for p in b.ph:
-        known.setdefault(p + PIVOT, []).append(p)
-    highs, used, pending, watch = [], set(), None, None
+        known.setdefault(p + PIVOT, []).append((p, "H"))
+    for p in b.pl:
+        known.setdefault(p + PIVOT, []).append((p, "L"))
+    sw, used, pending, watch = [], set(), None, None
+
+    def add(p, kind):
+        if sw and sw[-1][1] == kind:
+            q = sw[-1][0]
+            if (kind == "H" and b.H[p] > b.H[q]) or (kind == "L" and b.L[p] < b.L[q]):
+                sw[-1] = (p, kind)
+            return
+        sw.append((p, kind))
+
+    def steps_run():
+        """Positions of the current staircase steps, oldest first."""
+        hs = [i for i, (_, kind) in enumerate(sw) if kind == "H"]
+        i = len(hs) - 1
+        while i >= 1:
+            if b.H[sw[hs[i]][0]] >= b.H[sw[hs[i - 1]][0]]:
+                break
+            # adding step i-1: step i+1 must stay below the swing low between steps i-1 and i
+            if i + 1 < len(hs) and b.H[sw[hs[i + 1]][0]] >= b.L[sw[hs[i] - 1][0]]:
+                break
+            i -= 1
+        return [sw[h][0] for h in hs[max(i, 0):]]
 
     def plan(j, g, bottom, level, n):
         target = b.day_high[j] if b.day_high[j] > g[1] else b.prev_high[j]
@@ -82,7 +109,8 @@ def staircase(b, steps=4):
                     cancel_below=float(bottom))
 
     for j in range(PIVOT + 1, b.n):
-        highs += known.get(j, [])
+        for p, kind in sorted(known.get(j, [])):
+            add(p, kind)
         if pending:
             g = gap_above(b, pending["bot_i"] + 1, j) if j <= pending["until"] else None
             if g and b.L[j] > g[1]:
@@ -92,12 +120,7 @@ def staircase(b, steps=4):
                 pending = None
             elif j > pending["until"]:
                 pending = None
-        run = []
-        for p in reversed(highs):
-            if run and b.H[p] <= b.H[run[-1]]:
-                break
-            run.append(p)
-        run.reverse()
+        run = steps_run()
         if len(run) < steps:
             watch = None
             continue
